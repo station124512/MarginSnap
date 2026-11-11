@@ -312,6 +312,108 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
     setTimeout(() => setCopied(false), 2500);
   };
 
+  const [htmlCopied, setHtmlCopied] = useState(false);
+  const [showGuideModal, setShowGuideModal] = useState(false);
+
+  // 쿠팡 에디터 직결용 860px 표준 인라인 HTML 생성
+  const generateCoupangHtml = () => {
+    return `<!-- 쿠팡 윙 상세설명 HTML (가로 860px 모바일 최적화) -->
+<div style="max-width:860px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;color:#1e293b;background-color:#FAF8F5;padding:24px 16px;box-sizing:border-box;">
+  
+  <!-- [SECTION 1] 인트로 & 헤드라인 -->
+  <div style="text-align:center;padding:32px 16px;background:#ffffff;border-radius:24px;margin-bottom:20px;border:1px solid #e2e8f0;">
+    <span style="display:inline-block;padding:6px 14px;border-radius:20px;background:#f1f5f9;color:#334155;font-size:12px;font-weight:bold;margin-bottom:16px;">
+      ✨ ${data.badge}
+    </span>
+    <h1 style="font-size:24px;line-height:1.4;margin:0 0 12px;font-weight:800;color:#0f172a;">
+      ${data.hookHeadline.replace(/\n/g, '<br>')}
+    </h1>
+    <p style="font-size:14px;line-height:1.6;color:#64748b;margin:0 0 24px;">
+      ${data.hookSubhead.replace(/\n/g, '<br>')}
+    </p>
+    <div style="border-radius:16px;overflow:hidden;margin-bottom:16px;">
+      <img src="${data.heroImage}" alt="${data.productName}" style="width:100%;max-width:100%;display:block;border-radius:16px;" />
+    </div>
+    <div style="background:#fffbeb;border:1px solid #fde68a;padding:12px 16px;border-radius:12px;font-size:13px;color:#92400e;text-align:left;">
+      🎁 <strong>[선물 패키지 무료 증정]</strong> 리본 하드케이스 & 보증서 & 광택천 전원 기본 증정
+    </div>
+  </div>
+
+  <!-- [SECTION 2] 소비자의 3대 고충 -->
+  <div style="background:#ffffff;padding:28px 16px;border-radius:24px;margin-bottom:20px;border:1px solid #e2e8f0;">
+    <h3 style="font-size:18px;font-weight:800;text-align:center;margin:0 0 16px;color:#0f172a;">
+      혹시 이런 아쉬움 때문에 망설이셨나요?
+    </h3>
+    ${data.painPoints.map((p, idx) => `
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:12px;margin-bottom:10px;">
+      <strong style="display:block;font-size:14px;color:#0f172a;margin-bottom:4px;">❌ 0${idx + 1}. ${p.title}</strong>
+      <span style="font-size:12px;color:#64748b;line-height:1.5;">${p.desc}</span>
+    </div>
+    `).join('')}
+  </div>
+
+  <!-- [SECTION 3] 3대 핵심 특장점 -->
+  <div style="background:#ffffff;padding:28px 16px;border-radius:24px;margin-bottom:20px;border:1px solid #e2e8f0;">
+    <h3 style="font-size:18px;font-weight:800;text-align:center;margin:0 0 24px;color:#0f172a;">
+      오래도록 곁에 머무는 세 가지 이유
+    </h3>
+    ${data.uspList.map((u) => `
+    <div style="margin-bottom:28px;">
+      <span style="display:inline-block;padding:4px 10px;background:#0f172a;color:#ffffff;border-radius:6px;font-size:11px;font-weight:bold;margin-bottom:8px;">${u.tag}</span>
+      <h4 style="font-size:16px;font-weight:800;margin:0 0 12px;color:#0f172a;">${u.title}</h4>
+      <div style="border-radius:14px;overflow:hidden;margin-bottom:10px;">
+        <img src="${u.image}" alt="${u.title}" style="width:100%;display:block;border-radius:14px;" />
+      </div>
+      <p style="font-size:13px;line-height:1.6;color:#475569;margin:0;background:#f8fafc;padding:12px;border-radius:10px;">${u.desc}</p>
+    </div>
+    `).join('')}
+  </div>
+
+  <!-- [SECTION 4] 비교표 -->
+  <div style="background:#ffffff;padding:28px 16px;border-radius:24px;margin-bottom:20px;border:1px solid #e2e8f0;">
+    <h3 style="font-size:18px;font-weight:800;text-align:center;margin:0 0 16px;color:#0f172a;">
+      일반 저가 도금 제품과 꼭 비교해 보세요
+    </h3>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center;">
+      <thead>
+        <tr style="background:#f1f5f9;color:#475569;">
+          <th style="padding:10px;border-bottom:1px solid #e2e8f0;">비교 항목</th>
+          <th style="padding:10px;border-bottom:1px solid #e2e8f0;color:#94a3b8;">일반 도금품</th>
+          <th style="padding:10px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-weight:bold;">당사 법정순은</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${data.comparison.map(c => `
+        <tr style="border-bottom:1px solid #f1f5f9;">
+          <td style="padding:12px 6px;font-weight:bold;color:#334155;">${c.feature}</td>
+          <td style="padding:12px 6px;color:#94a3b8;">${c.competitor}</td>
+          <td style="padding:12px 6px;color:#059669;font-weight:bold;background:#ecfdf5;">${c.ours}</td>
+        </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- [SECTION 5] 안심 보증제 -->
+  <div style="background:#0f172a;color:#ffffff;padding:28px 16px;border-radius:24px;text-align:center;">
+    <h3 style="font-size:18px;font-weight:800;margin:0 0 8px;color:#f8fafc;">
+      ${data.guaranteeDays}일 100% 무조건 환불 보장제
+    </h3>
+    <p style="font-size:13px;color:#cbd5e1;line-height:1.6;margin:0 0 12px;">
+      착용 전 단순 변심이라도 100% 환불을 약속드립니다.<br>
+      품질보증서 동봉 & 1년 무상 A/S 지원
+    </p>
+  </div>
+</div>`;
+  };
+
+  const copyCoupangHtml = () => {
+    const html = generateCoupangHtml();
+    navigator.clipboard.writeText(html);
+    setHtmlCopied(true);
+    setTimeout(() => setHtmlCopied(false), 2500);
+  };
+
   const isLuxury = data.themeStyle === 'luxury';
 
   const isVideoUrl = (url?: string) => {
@@ -379,14 +481,45 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
             </button>
           </div>
 
-          {/* 텍스트 복사 버튼 */}
+          {/* 쿠팡 윙 등록 가이드 모달 트리거 */}
+          <button
+            type="button"
+            onClick={() => setShowGuideModal(true)}
+            className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300 shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>📖</span>
+            <span className="hidden sm:inline">쿠팡 등록 가이드</span>
+          </button>
+
+          {/* 쿠팡 전용 HTML 복사 버튼 */}
+          <button
+            type="button"
+            onClick={copyCoupangHtml}
+            className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+            title="쿠팡 윙 에디터 HTML 모드에 바로 붙여넣는 코드"
+          >
+            {htmlCopied ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{htmlCopied ? 'HTML 복사됨!' : '쿠팡 HTML 복사'}</span>
+          </button>
+
+          {/* 텍스트 기획안 복사 버튼 */}
           <button
             type="button"
             onClick={copyDetailText}
-            className="px-3.5 py-1.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? '복사 완료!' : '문구 전체 복사'}</span>
+            <span className="hidden md:inline">{copied ? '복사 완료!' : '문구 복사'}</span>
+          </button>
+
+          {/* 브라우저 인쇄/PDF 저장 */}
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition-all cursor-pointer hidden lg:flex items-center gap-1"
+            title="상세페이지 전체를 PDF/이미지로 인쇄 및 저장"
+          >
+            <span>🖨️ PDF저장</span>
           </button>
 
           {/* 마진 계산기 이동 */}
@@ -1363,6 +1496,115 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
           </div>
         </div>
       </div>
+
+      {/* 쿠팡 윙 실제 등록 가이드 팝업 모달 */}
+      {showGuideModal && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-xl bg-red-100 text-red-600 flex items-center justify-center font-bold text-sm">
+                  🚀
+                </span>
+                <div>
+                  <h3 className="text-base font-black text-slate-900">
+                    쿠팡 윙(Wing) 상품 등록 4단계 가이드
+                  </h3>
+                  <p className="text-[11px] text-slate-500">
+                    여기서 만든 상세페이지를 실제 쿠팡에 올리는 가장 확실한 방법
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowGuideModal(false)}
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer text-sm"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-4 text-xs text-slate-700">
+              {/* 1단계 */}
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <span className="inline-block px-2 py-0.5 rounded-full bg-slate-900 text-white font-extrabold text-[10px] mb-1.5">
+                  1단계
+                </span>
+                <h4 className="font-bold text-slate-900 text-sm mb-1">
+                  쿠팡 윙(wing.coupang.com) 로그인 ➔ 상품등록
+                </h4>
+                <p className="text-slate-600 text-[11px] leading-relaxed">
+                  쿠팡 판매자 센터(윙)에 로그인한 뒤, 좌측 메뉴에서 <strong>[상품관리] ➔ [상품등록]</strong>을 클릭합니다.
+                </p>
+              </div>
+
+              {/* 2단계 */}
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <span className="inline-block px-2 py-0.5 rounded-full bg-slate-900 text-white font-extrabold text-[10px] mb-1.5">
+                  2단계
+                </span>
+                <h4 className="font-bold text-slate-900 text-sm mb-1">
+                  카테고리 & 기본 정보 입력
+                </h4>
+                <p className="text-slate-600 text-[11px] leading-relaxed">
+                  카테고리: <strong>패션잡화 &gt; 주얼리 &gt; 목걸이/펜던트 &gt; 실버목걸이</strong> 선택 후 상품명, 판매가, 옵션(40cm/45cm)을 입력합니다.
+                </p>
+              </div>
+
+              {/* 3단계 (핵심!) */}
+              <div className="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200">
+                <span className="inline-block px-2 py-0.5 rounded-full bg-blue-600 text-white font-extrabold text-[10px] mb-1.5">
+                  3단계 (핵심!)
+                </span>
+                <h4 className="font-bold text-blue-900 text-sm mb-1">
+                  상세설명 등록 (HTML 또는 이미지 업로드)
+                </h4>
+                <div className="space-y-2 mt-2 text-[11px]">
+                  <div className="p-2.5 rounded-xl bg-white border border-blue-200">
+                    <strong className="text-blue-700 block mb-0.5">방법 A. [쿠팡 HTML 복사] 클릭 ➔ 에디터에 붙여넣기 (가장 빠름)</strong>
+                    <span>상단의 <strong>[쿠팡 HTML 복사]</strong> 버튼을 누른 뒤, 쿠팡 에디터 우측 상단의 <strong>[HTML]</strong> 버튼을 누르고 <code>Ctrl + V</code> 붙여넣기만 하면 끝!</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-blue-200">
+                    <strong className="text-blue-700 block mb-0.5">방법 B. 이미지로 올리기 (통이미지 방식)</strong>
+                    <span>상단의 <strong>[🖨️ PDF/인쇄]</strong> 또는 화면을 캡처하여 JPG 파일로 저장한 뒤, 쿠팡 에디터에서 [사진 추가]로 순서대로 올리시면 됩니다.</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* 4단계 */}
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <span className="inline-block px-2 py-0.5 rounded-full bg-slate-900 text-white font-extrabold text-[10px] mb-1.5">
+                  4단계
+                </span>
+                <h4 className="font-bold text-slate-900 text-sm mb-1">
+                  대표 이미지(썸네일) & 동영상 등록 후 승인 요청
+                </h4>
+                <p className="text-slate-600 text-[11px] leading-relaxed">
+                  대표 썸네일(1번 메인 사진)과 15~30초 실물 영상을 <strong>[동영상 등록]</strong> 칸에 업로드하고, 하단의 <strong>[판매요청]</strong>을 누르면 쿠팡 검수 후 즉시 판매 개시됩니다!
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={copyCoupangHtml}
+                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
+              >
+                {htmlCopied ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{htmlCopied ? 'HTML 코드 복사 완료!' : '지금 쿠팡용 HTML 복사하기'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowGuideModal(false)}
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer"
+              >
+                닫기
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
