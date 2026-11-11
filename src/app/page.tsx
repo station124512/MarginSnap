@@ -94,7 +94,18 @@ export default function HomeLandingPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* 쿠팡 상세페이지 빌더 바로가기 */}
+            <button
+              type="button"
+              onClick={() => navigate('/detail')}
+              className="px-2.5 sm:px-3 py-1 rounded-full bg-gradient-to-r from-red-600 to-amber-500 text-white text-xs font-bold shadow-2xs hover:opacity-90 transition-opacity cursor-pointer flex items-center gap-1"
+              title="쿠팡 고전환율 상세페이지 빌더"
+            >
+              <span>🚀</span>
+              <span className="hidden sm:inline">상세페이지</span>
+            </button>
+
             {/* 마진스냅 계산기 바로가기 */}
             <button
               type="button"

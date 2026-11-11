@@ -22,14 +22,23 @@ export default function MarginCalculatorPage() {
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span>마진스냅 v2.5 스마트 셀러 계산기</span>
         </div>
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-stone-50 text-stone-600 hover:text-stone-900 border border-stone-200 shadow-2xs text-xs font-semibold transition-all active:scale-95 cursor-pointer"
-        >
-          <HeartHandshake className="w-3.5 h-3.5 text-amber-600" />
-          <span>2.5D 기억의 성소(Sanctuary) 바로가기</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => navigate('/detail')}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-xs text-xs font-bold transition-all active:scale-95 cursor-pointer hover:opacity-95"
+          >
+            <span>🚀 쿠팡 상세페이지 빌더</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-stone-50 text-stone-600 hover:text-stone-900 border border-stone-200 shadow-2xs text-xs font-semibold transition-all active:scale-95 cursor-pointer"
+          >
+            <HeartHandshake className="w-3.5 h-3.5 text-amber-600" />
+            <span className="hidden sm:inline">2.5D 기억의 성소</span>
+          </button>
+        </div>
       </div>
 
       {/* 플로팅 토스트 알림 (2초 지속) */}
@@ -153,3 +162,4 @@ export default function MarginCalculatorPage() {
     </div>
   );
 }
+
