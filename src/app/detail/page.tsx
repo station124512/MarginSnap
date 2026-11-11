@@ -62,7 +62,7 @@ const PRESETS = {
         tag: 'ESSENCE 03',
         title: '쇄골을 가장 슬림하게 살려주는 40cm + 5cm 여유 체인',
         desc: '단독 착용은 물론 셔츠, 브이넥, 니트 어떤 넥라인에도 자연스럽게 어우러지도록 길이 조절이 가능한 5cm 익스텐션 체인을 기본 적용했습니다.',
-        image: 'https://images.unsplash.com/photo-1611591477287-248677c7f3e8?auto=format&fit=crop&w=800&q=80'
+        image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80'
       }
     ],
     comparison: [
@@ -426,10 +426,10 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
       {/* 2. 메인 워크스페이스 그리드 */}
       <div className="flex-1 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 p-4 sm:p-6 items-start">
         {/* ========================================================
-            좌측: 실시간 에디터 패널 (5 cols)
+            좌측: 실시간 에디터 패널 (5 cols, sticky 고정)
            ======================================================== */}
         <div
-          className={`lg:col-span-5 space-y-4 ${
+          className={`lg:col-span-5 space-y-4 lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto pr-1 ${
             activeTab === 'edit' ? 'block' : 'hidden lg:block'
           }`}
         >
@@ -487,6 +487,127 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
                   무소음 마우스
                 </span>
               </button>
+            </div>
+          </div>
+
+          {/* 사진 4장 원클릭 빠른 교체 센터 */}
+          <div className="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-xs bg-gradient-to-b from-amber-50/50 via-white to-white">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <span className="w-6 h-6 rounded-lg bg-stone-900 text-white flex items-center justify-center text-xs font-black shadow-2xs">
+                  📷
+                </span>
+                <div>
+                  <h4 className="text-xs font-black text-slate-900 leading-tight">
+                    사진 4장 원클릭 교체 센터
+                  </h4>
+                  <span className="text-[10px] text-amber-700 font-semibold">
+                    클릭하면 내 컴퓨터의 사진으로 즉시 바뀝니다
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              {/* 1. 메인 컷 */}
+              <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between">
+                <div>
+                  <span className="text-[10px] font-bold text-slate-600 block mb-1">
+                    ① 메인 대표 컷 (정사각)
+                  </span>
+                  <div className="w-full aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white mb-2 relative group">
+                    <img
+                      src={data.heroImage}
+                      alt="메인 컷"
+                      onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'; }}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => triggerUpload('hero')}
+                  className="w-full py-1.5 px-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow-2xs cursor-pointer transition-all active:scale-95"
+                >
+                  <Upload className="w-3 h-3 text-amber-300" />
+                  <span>내 사진 선택</span>
+                </button>
+              </div>
+
+              {/* 2. 에센스 01 */}
+              <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between">
+                <div>
+                  <span className="text-[10px] font-bold text-slate-600 block mb-1">
+                    ② 특장점 01 컷
+                  </span>
+                  <div className="w-full aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white mb-2 relative group">
+                    <img
+                      src={data.uspList[0]?.image}
+                      alt="특장점 01"
+                      onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'; }}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => triggerUpload(0)}
+                  className="w-full py-1.5 px-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow-2xs cursor-pointer transition-all active:scale-95"
+                >
+                  <Upload className="w-3 h-3 text-amber-300" />
+                  <span>내 사진 선택</span>
+                </button>
+              </div>
+
+              {/* 3. 에센스 02 */}
+              <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between">
+                <div>
+                  <span className="text-[10px] font-bold text-slate-600 block mb-1">
+                    ③ 특장점 02 컷
+                  </span>
+                  <div className="w-full aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white mb-2 relative group">
+                    <img
+                      src={data.uspList[1]?.image}
+                      alt="특장점 02"
+                      onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'; }}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => triggerUpload(1)}
+                  className="w-full py-1.5 px-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow-2xs cursor-pointer transition-all active:scale-95"
+                >
+                  <Upload className="w-3 h-3 text-amber-300" />
+                  <span>내 사진 선택</span>
+                </button>
+              </div>
+
+              {/* 4. 에센스 03 */}
+              <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between">
+                <div>
+                  <span className="text-[10px] font-bold text-slate-600 block mb-1">
+                    ④ 특장점 03 컷
+                  </span>
+                  <div className="w-full aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white mb-2 relative group">
+                    <img
+                      src={data.uspList[2]?.image}
+                      alt="특장점 03"
+                      onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80'; }}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => triggerUpload(2)}
+                  className="w-full py-1.5 px-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow-2xs cursor-pointer transition-all active:scale-95"
+                >
+                  <Upload className="w-3 h-3 text-amber-300" />
+                  <span>내 사진 선택</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -881,8 +1002,23 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
                   <img
                     src={data.heroImage}
                     alt={data.productName}
+                    onError={(e) => {
+                      e.currentTarget.src = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80';
+                    }}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
+                  {/* 캔버스 위 실시간 사진 변경 버튼 */}
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+                    <button
+                      type="button"
+                      onClick={() => triggerUpload('hero')}
+                      className="px-3 py-1.5 rounded-xl bg-stone-900/90 hover:bg-stone-900 text-white text-xs font-bold shadow-lg backdrop-blur-md flex items-center gap-1.5 cursor-pointer transition-all hover:scale-105"
+                      title="내 컴퓨터에서 메인 사진 변경"
+                    >
+                      <Upload className="w-3.5 h-3.5 text-amber-300" />
+                      <span>📷 메인 사진 변경</span>
+                    </button>
+                  </div>
                   <div className="absolute bottom-3 right-3 bg-stone-900/80 backdrop-blur-xs text-white text-[10px] px-3 py-1 rounded-full font-medium flex items-center gap-1">
                     <Gem className="w-3 h-3 text-amber-300" />
                     <span>92.5% 법정 순은 보증</span>
@@ -967,12 +1103,27 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
                       </h4>
                     </div>
 
-                    <div className="rounded-2xl overflow-hidden shadow-sm border border-stone-200/70 aspect-video bg-stone-100">
+                    <div className="relative rounded-2xl overflow-hidden shadow-sm border border-stone-200/70 aspect-video bg-stone-100 group">
                       <img
                         src={u.image}
                         alt={u.title}
+                        onError={(e) => {
+                          e.currentTarget.src = 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80';
+                        }}
                         className="w-full h-full object-cover"
                       />
+                      {/* 캔버스 위 실시간 사진 변경 버튼 */}
+                      <div className="absolute top-2.5 right-2.5 flex items-center gap-1 z-10">
+                        <button
+                          type="button"
+                          onClick={() => triggerUpload(idx)}
+                          className="px-2.5 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-900 text-white text-[11px] font-bold shadow-md backdrop-blur-md flex items-center gap-1 cursor-pointer transition-all hover:scale-105"
+                          title="내 컴퓨터 사진으로 변경"
+                        >
+                          <Upload className="w-3 h-3 text-amber-300" />
+                          <span>📷 사진 {idx + 1} 변경</span>
+                        </button>
+                      </div>
                     </div>
 
                     <p className="text-xs text-stone-600 leading-relaxed font-normal bg-[#FAF9F6] p-3.5 rounded-xl border border-stone-200/60">
