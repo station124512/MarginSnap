@@ -314,14 +314,20 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
 
   const isLuxury = data.themeStyle === 'luxury';
 
+  const isVideoUrl = (url?: string) => {
+    if (!url) return false;
+    if (url.startsWith('data:video/')) return true;
+    return /\.(mp4|webm|mov)(\?.*)?$/i.test(url);
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans">
-      {/* 숨겨진 파일 인풋 */}
+      {/* 숨겨진 파일 인풋 (이미지 + 동영상 MP4/MOV/GIF 전면 지원) */}
       <input
         type="file"
         ref={fileInputRef}
         onChange={handleImageUpload}
-        accept="image/*"
+        accept="image/*,video/mp4,video/webm,video/quicktime,image/gif"
         className="hidden"
       />
 
@@ -352,11 +358,10 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
             <button
               type="button"
               onClick={() => setViewMode('mobile')}
-              className={`px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-all ${
-                viewMode === 'mobile'
+              className={`px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-all ${viewMode === 'mobile'
                   ? 'bg-white text-stone-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">모바일(390px)</span>
@@ -364,11 +369,10 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
             <button
               type="button"
               onClick={() => setViewMode('full')}
-              className={`px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-all ${
-                viewMode === 'full'
+              className={`px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-all ${viewMode === 'full'
                   ? 'bg-white text-stone-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               <Monitor className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">쿠팡표준(860px)</span>
@@ -402,22 +406,20 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
         <button
           type="button"
           onClick={() => setActiveTab('preview')}
-          className={`flex-1 py-3 text-xs font-bold text-center border-b-2 transition-all ${
-            activeTab === 'preview'
+          className={`flex-1 py-3 text-xs font-bold text-center border-b-2 transition-all ${activeTab === 'preview'
               ? 'border-stone-900 text-stone-900'
               : 'border-transparent text-slate-500'
-          }`}
+            }`}
         >
           📱 쿠팡 실시간 미리보기
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('edit')}
-          className={`flex-1 py-3 text-xs font-bold text-center border-b-2 transition-all ${
-            activeTab === 'edit'
+          className={`flex-1 py-3 text-xs font-bold text-center border-b-2 transition-all ${activeTab === 'edit'
               ? 'border-stone-900 text-stone-900'
               : 'border-transparent text-slate-500'
-          }`}
+            }`}
         >
           ✏️ 텍스트 & 사진 수정하기
         </button>
@@ -429,9 +431,8 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
             좌측: 실시간 에디터 패널 (5 cols, sticky 고정)
            ======================================================== */}
         <div
-          className={`lg:col-span-5 space-y-4 lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto pr-1 ${
-            activeTab === 'edit' ? 'block' : 'hidden lg:block'
-          }`}
+          className={`lg:col-span-5 space-y-4 lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto pr-1 ${activeTab === 'edit' ? 'block' : 'hidden lg:block'
+            }`}
         >
           {/* 상단 프리셋 선택 카드 */}
           <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs">
@@ -446,11 +447,10 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
               <button
                 type="button"
                 onClick={() => handlePresetChange('SILVER_JEWELRY')}
-                className={`p-2.5 rounded-xl border text-xs font-bold transition-all text-left cursor-pointer ${
-                  categoryKey === 'SILVER_JEWELRY'
+                className={`p-2.5 rounded-xl border text-xs font-bold transition-all text-left cursor-pointer ${categoryKey === 'SILVER_JEWELRY'
                     ? 'border-stone-900 bg-stone-900 text-white shadow-sm'
                     : 'border-slate-200 hover:bg-slate-50 text-slate-700'
-                }`}
+                  }`}
               >
                 <span className="block text-sm mb-0.5">💍 925 은목걸이</span>
                 <span className="block text-[10px] opacity-75 font-normal">
@@ -461,11 +461,10 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
               <button
                 type="button"
                 onClick={() => handlePresetChange('LIVING')}
-                className={`p-2.5 rounded-xl border text-xs font-bold transition-all text-left cursor-pointer ${
-                  categoryKey === 'LIVING'
+                className={`p-2.5 rounded-xl border text-xs font-bold transition-all text-left cursor-pointer ${categoryKey === 'LIVING'
                     ? 'border-blue-600 bg-blue-50/60 text-blue-700 shadow-2xs'
                     : 'border-slate-200 hover:bg-slate-50 text-slate-700'
-                }`}
+                  }`}
               >
                 <span className="block text-sm mb-0.5">🧹 생활/주방</span>
                 <span className="block text-[10px] text-slate-500 font-normal">
@@ -476,11 +475,10 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
               <button
                 type="button"
                 onClick={() => handlePresetChange('DIGITAL')}
-                className={`p-2.5 rounded-xl border text-xs font-bold transition-all text-left cursor-pointer ${
-                  categoryKey === 'DIGITAL'
+                className={`p-2.5 rounded-xl border text-xs font-bold transition-all text-left cursor-pointer ${categoryKey === 'DIGITAL'
                     ? 'border-blue-600 bg-blue-50/60 text-blue-700 shadow-2xs'
                     : 'border-slate-200 hover:bg-slate-50 text-slate-700'
-                }`}
+                  }`}
               >
                 <span className="block text-sm mb-0.5">🖱️ 디지털</span>
                 <span className="block text-[10px] text-slate-500 font-normal">
@@ -490,19 +488,19 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
             </div>
           </div>
 
-          {/* 사진 4장 원클릭 빠른 교체 센터 */}
+          {/* 사진 & 동영상(MP4/GIF) 원클릭 빠른 교체 센터 */}
           <div className="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-xs bg-gradient-to-b from-amber-50/50 via-white to-white">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <span className="w-6 h-6 rounded-lg bg-stone-900 text-white flex items-center justify-center text-xs font-black shadow-2xs">
-                  📷
+                  🎬
                 </span>
                 <div>
                   <h4 className="text-xs font-black text-slate-900 leading-tight">
-                    사진 4장 원클릭 교체 센터
+                    사진 & 동영상 4구역 원클릭 교체
                   </h4>
                   <span className="text-[10px] text-amber-700 font-semibold">
-                    클릭하면 내 컴퓨터의 사진으로 즉시 바뀝니다
+                    사진(JPG/PNG), 움짤(GIF), 실물 영상(MP4/MOV) 모두 지원
                   </span>
                 </div>
               </div>
@@ -512,16 +510,34 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
               {/* 1. 메인 컷 */}
               <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-600 block mb-1">
-                    ① 메인 대표 컷 (정사각)
-                  </span>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-bold text-slate-600 block">
+                      ① 메인 대표 컷
+                    </span>
+                    {isVideoUrl(data.heroImage) && (
+                      <span className="text-[9px] font-bold bg-red-100 text-red-600 px-1.5 py-0.2 rounded">
+                        동영상
+                      </span>
+                    )}
+                  </div>
                   <div className="w-full aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white mb-2 relative group">
-                    <img
-                      src={data.heroImage}
-                      alt="메인 컷"
-                      onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'; }}
-                      className="w-full h-full object-cover"
-                    />
+                    {isVideoUrl(data.heroImage) ? (
+                      <video
+                        src={data.heroImage}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={data.heroImage}
+                        alt="메인 컷"
+                        onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'; }}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
                   </div>
                 </div>
                 <button
@@ -530,23 +546,41 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
                   className="w-full py-1.5 px-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow-2xs cursor-pointer transition-all active:scale-95"
                 >
                   <Upload className="w-3 h-3 text-amber-300" />
-                  <span>내 사진 선택</span>
+                  <span>사진/영상 선택</span>
                 </button>
               </div>
 
               {/* 2. 에센스 01 */}
               <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-600 block mb-1">
-                    ② 특장점 01 컷
-                  </span>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-bold text-slate-600 block">
+                      ② 특장점 01 컷
+                    </span>
+                    {isVideoUrl(data.uspList[0]?.image) && (
+                      <span className="text-[9px] font-bold bg-red-100 text-red-600 px-1.5 py-0.2 rounded">
+                        동영상
+                      </span>
+                    )}
+                  </div>
                   <div className="w-full aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white mb-2 relative group">
-                    <img
-                      src={data.uspList[0]?.image}
-                      alt="특장점 01"
-                      onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'; }}
-                      className="w-full h-full object-cover"
-                    />
+                    {isVideoUrl(data.uspList[0]?.image) ? (
+                      <video
+                        src={data.uspList[0]?.image}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={data.uspList[0]?.image}
+                        alt="특장점 01"
+                        onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'; }}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
                   </div>
                 </div>
                 <button
@@ -555,23 +589,41 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
                   className="w-full py-1.5 px-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow-2xs cursor-pointer transition-all active:scale-95"
                 >
                   <Upload className="w-3 h-3 text-amber-300" />
-                  <span>내 사진 선택</span>
+                  <span>사진/영상 선택</span>
                 </button>
               </div>
 
               {/* 3. 에센스 02 */}
               <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-600 block mb-1">
-                    ③ 특장점 02 컷
-                  </span>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-bold text-slate-600 block">
+                      ③ 특장점 02 컷
+                    </span>
+                    {isVideoUrl(data.uspList[1]?.image) && (
+                      <span className="text-[9px] font-bold bg-red-100 text-red-600 px-1.5 py-0.2 rounded">
+                        동영상
+                      </span>
+                    )}
+                  </div>
                   <div className="w-full aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white mb-2 relative group">
-                    <img
-                      src={data.uspList[1]?.image}
-                      alt="특장점 02"
-                      onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'; }}
-                      className="w-full h-full object-cover"
-                    />
+                    {isVideoUrl(data.uspList[1]?.image) ? (
+                      <video
+                        src={data.uspList[1]?.image}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={data.uspList[1]?.image}
+                        alt="특장점 02"
+                        onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'; }}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
                   </div>
                 </div>
                 <button
@@ -580,23 +632,41 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
                   className="w-full py-1.5 px-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow-2xs cursor-pointer transition-all active:scale-95"
                 >
                   <Upload className="w-3 h-3 text-amber-300" />
-                  <span>내 사진 선택</span>
+                  <span>사진/영상 선택</span>
                 </button>
               </div>
 
               {/* 4. 에센스 03 */}
               <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-600 block mb-1">
-                    ④ 특장점 03 컷
-                  </span>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-bold text-slate-600 block">
+                      ④ 특장점 03 컷
+                    </span>
+                    {isVideoUrl(data.uspList[2]?.image) && (
+                      <span className="text-[9px] font-bold bg-red-100 text-red-600 px-1.5 py-0.2 rounded">
+                        동영상
+                      </span>
+                    )}
+                  </div>
                   <div className="w-full aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white mb-2 relative group">
-                    <img
-                      src={data.uspList[2]?.image}
-                      alt="특장점 03"
-                      onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80'; }}
-                      className="w-full h-full object-cover"
-                    />
+                    {isVideoUrl(data.uspList[2]?.image) ? (
+                      <video
+                        src={data.uspList[2]?.image}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={data.uspList[2]?.image}
+                        alt="특장점 03"
+                        onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80'; }}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
                   </div>
                 </div>
                 <button
@@ -605,7 +675,7 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
                   className="w-full py-1.5 px-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow-2xs cursor-pointer transition-all active:scale-95"
                 >
                   <Upload className="w-3 h-3 text-amber-300" />
-                  <span>내 사진 선택</span>
+                  <span>사진/영상 선택</span>
                 </button>
               </div>
             </div>
@@ -944,9 +1014,8 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
             우측: 쿠팡 실시간 모바일 렌더링 뷰어 (7 cols)
            ======================================================== */}
         <div
-          className={`lg:col-span-7 flex flex-col items-center ${
-            activeTab === 'preview' ? 'block' : 'hidden lg:block'
-          }`}
+          className={`lg:col-span-7 flex flex-col items-center ${activeTab === 'preview' ? 'block' : 'hidden lg:block'
+            }`}
         >
           {/* 뷰어 안내 배너 */}
           <div className="w-full max-w-[420px] mb-3 flex items-center justify-between text-[11px] text-slate-500 font-medium px-2">
@@ -961,9 +1030,8 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
 
           {/* 쿠팡 모바일 프레임 */}
           <div
-            className={`shadow-2xl rounded-[36px] border-[7px] border-slate-900 overflow-hidden transition-all duration-300 w-full ${
-              isLuxury ? 'bg-[#FAF8F5]' : 'bg-white'
-            } ${viewMode === 'mobile' ? 'max-w-[390px]' : 'max-w-[680px]'}`}
+            className={`shadow-2xl rounded-[36px] border-[7px] border-slate-900 overflow-hidden transition-all duration-300 w-full ${isLuxury ? 'bg-[#FAF8F5]' : 'bg-white'
+              } ${viewMode === 'mobile' ? 'max-w-[390px]' : 'max-w-[680px]'}`}
           >
             {/* 스마트폰 상단 노치 바 */}
             <div className="bg-slate-900 text-white text-[10px] px-6 py-1.5 flex items-center justify-between font-mono">
@@ -974,15 +1042,14 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
 
             {/* 실제 쿠팡 상세페이지 본문 캔버스 */}
             <div className={`text-left selection:bg-amber-100 ${isLuxury ? 'bg-[#FAF8F5] text-stone-900' : 'bg-white text-slate-900'}`}>
-              
+
               {/* [SECTION 1] 3초 시선 강탈 인트로 (무던하지만 고급진 Quiet Luxury) */}
               <div className={`p-6 sm:p-9 text-center border-b ${isLuxury ? 'bg-[#FAF8F5] border-stone-200/60' : 'bg-gradient-to-b from-slate-50 to-white border-slate-100'}`}>
                 {/* 상단 뱃지 */}
-                <div className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold border mb-5 shadow-2xs ${
-                  isLuxury
+                <div className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold border mb-5 shadow-2xs ${isLuxury
                     ? 'bg-white text-stone-800 border-stone-300'
                     : 'bg-red-50 text-red-600 border-red-200'
-                }`}>
+                  }`}>
                   <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                   <span>{data.badge}</span>
                 </div>
@@ -997,31 +1064,51 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
                   {data.hookSubhead}
                 </p>
 
-                {/* 대표 상품 히어로 컷 */}
+                {/* 대표 상품 히어로 컷 (사진 or 동영상) */}
                 <div className="relative rounded-2xl overflow-hidden shadow-md border border-stone-200/80 aspect-square bg-stone-100 group">
-                  <img
-                    src={data.heroImage}
-                    alt={data.productName}
-                    onError={(e) => {
-                      e.currentTarget.src = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80';
-                    }}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  {/* 캔버스 위 실시간 사진 변경 버튼 */}
+                  {isVideoUrl(data.heroImage) ? (
+                    <video
+                      src={data.heroImage}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  ) : (
+                    <img
+                      src={data.heroImage}
+                      alt={data.productName}
+                      onError={(e) => {
+                        e.currentTarget.src = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80';
+                      }}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  )}
+                  {/* 캔버스 위 실시간 사진/동영상 변경 버튼 */}
                   <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
                     <button
                       type="button"
                       onClick={() => triggerUpload('hero')}
                       className="px-3 py-1.5 rounded-xl bg-stone-900/90 hover:bg-stone-900 text-white text-xs font-bold shadow-lg backdrop-blur-md flex items-center gap-1.5 cursor-pointer transition-all hover:scale-105"
-                      title="내 컴퓨터에서 메인 사진 변경"
+                      title="내 컴퓨터에서 사진/동영상(MP4) 변경"
                     >
                       <Upload className="w-3.5 h-3.5 text-amber-300" />
-                      <span>📷 메인 사진 변경</span>
+                      <span>{isVideoUrl(data.heroImage) ? '🎥 영상 변경' : '📷 사진/영상 변경'}</span>
                     </button>
                   </div>
-                  <div className="absolute bottom-3 right-3 bg-stone-900/80 backdrop-blur-xs text-white text-[10px] px-3 py-1 rounded-full font-medium flex items-center gap-1">
-                    <Gem className="w-3 h-3 text-amber-300" />
-                    <span>92.5% 법정 순은 보증</span>
+                  <div className="absolute bottom-3 right-3 bg-stone-900/80 backdrop-blur-xs text-white text-[10px] px-3 py-1 rounded-full font-medium flex items-center gap-1.5">
+                    {isVideoUrl(data.heroImage) ? (
+                      <>
+                        <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
+                        <span className="text-white font-bold tracking-wider">LIVE REAL VIDEO</span>
+                      </>
+                    ) : (
+                      <>
+                        <Gem className="w-3 h-3 text-amber-300" />
+                        <span>92.5% 법정 순은 보증</span>
+                      </>
+                    )}
                   </div>
                 </div>
 
@@ -1104,26 +1191,43 @@ ${data.comparison.map((c) => `- ${c.feature} | 타사: ${c.competitor} VS 당사
                     </div>
 
                     <div className="relative rounded-2xl overflow-hidden shadow-sm border border-stone-200/70 aspect-video bg-stone-100 group">
-                      <img
-                        src={u.image}
-                        alt={u.title}
-                        onError={(e) => {
-                          e.currentTarget.src = 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80';
-                        }}
-                        className="w-full h-full object-cover"
-                      />
-                      {/* 캔버스 위 실시간 사진 변경 버튼 */}
+                      {isVideoUrl(u.image) ? (
+                        <video
+                          src={u.image}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <img
+                          src={u.image}
+                          alt={u.title}
+                          onError={(e) => {
+                            e.currentTarget.src = 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80';
+                          }}
+                          className="w-full h-full object-cover"
+                        />
+                      )}
+                      {/* 캔버스 위 실시간 사진/동영상 변경 버튼 */}
                       <div className="absolute top-2.5 right-2.5 flex items-center gap-1 z-10">
                         <button
                           type="button"
                           onClick={() => triggerUpload(idx)}
                           className="px-2.5 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-900 text-white text-[11px] font-bold shadow-md backdrop-blur-md flex items-center gap-1 cursor-pointer transition-all hover:scale-105"
-                          title="내 컴퓨터 사진으로 변경"
+                          title="내 컴퓨터에서 사진/동영상(MP4) 변경"
                         >
                           <Upload className="w-3 h-3 text-amber-300" />
-                          <span>📷 사진 {idx + 1} 변경</span>
+                          <span>{isVideoUrl(u.image) ? '🎥 영상 변경' : '📷 사진/영상 변경'}</span>
                         </button>
                       </div>
+                      {isVideoUrl(u.image) && (
+                        <div className="absolute bottom-2.5 left-2.5 bg-black/75 text-white text-[9px] font-bold px-2 py-0.5 rounded-md flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
+                          <span>LIVE VIDEO</span>
+                        </div>
+                      )}
                     </div>
 
                     <p className="text-xs text-stone-600 leading-relaxed font-normal bg-[#FAF9F6] p-3.5 rounded-xl border border-stone-200/60">
